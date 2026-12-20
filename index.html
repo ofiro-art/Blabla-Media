@@ -432,6 +432,8 @@
   }
   .gallery-label::before { content: ""; width: 28px; height: 1px; background: var(--accent); }
   .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  /* Selected work hidden until real project images exist (20.12.2026) */
+  .gallery-label, .gallery { display: none !important; }
   .gphoto {
     aspect-ratio: 3/4; border: 1px solid var(--line); border-radius: 3px; overflow: hidden;
     background: linear-gradient(150deg, var(--bg-soft), var(--bg)); position: relative;
@@ -508,20 +510,6 @@
   .foot-address a:hover { color: var(--accent); }
   .foot-bottom { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--mute); letter-spacing: 0.08em; text-transform: uppercase; }
 
-  /* ——— FLOATING WHATSAPP ——— */
-  .wa-float {
-    position: fixed; right: 24px; bottom: 24px; z-index: 120;
-    display: inline-flex; align-items: center; height: 60px; padding: 0 18px; border-radius: 100px;
-    background: var(--accent); color: var(--bg); box-shadow: 0 8px 30px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,169,110,0.3);
-    overflow: hidden; max-width: 60px; white-space: nowrap;
-    transition: max-width .45s cubic-bezier(.2,.6,.2,1), background .3s ease, transform .3s ease;
-  }
-  .wa-float:hover, .wa-float:focus-visible { background: var(--accent-2); max-width: 300px; transform: translateY(-2px); }
-  .wa-float .wa-icon { width: 24px; height: 24px; flex-shrink: 0; display: grid; place-items: center; }
-  .wa-float .wa-label { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; padding-left: 12px; opacity: 0; transition: opacity .3s ease .1s; }
-  .wa-float:hover .wa-label, .wa-float:focus-visible .wa-label { opacity: 1; }
-  .wa-float::after { content: ""; position: absolute; inset: 0; border-radius: 100px; box-shadow: 0 0 0 0 rgba(201,169,110,0.5); animation: waPulse 2.8s infinite; pointer-events: none; }
-  @keyframes waPulse { 0% { box-shadow: 0 0 0 0 rgba(201,169,110,0.45);} 70% { box-shadow: 0 0 0 16px rgba(201,169,110,0);} 100% { box-shadow: 0 0 0 0 rgba(201,169,110,0);} }
 
   /* ——— REVEAL ——— */
   .reveal { opacity: 0; transform: translateY(20px); transition: opacity .9s cubic-bezier(.2,.6,.2,1), transform .9s cubic-bezier(.2,.6,.2,1); }
@@ -549,7 +537,6 @@
     .gallery { grid-template-columns: repeat(2, 1fr); }
     .foot-bottom { flex-direction: column; gap: 8px; }
     .foot-address { flex-direction: column; gap: 8px; }
-    .wa-float { right: 16px; bottom: 16px; height: 54px; max-width: 54px; padding: 0 15px; }
   }
 </style>
 </head>
@@ -954,8 +941,8 @@
         <div class="field"><label for="cf-email">Email</label><input id="cf-email" type="email" autocomplete="email" /></div>
         <div class="field"><label for="cf-co">Company</label><input id="cf-co" type="text" autocomplete="organization" /></div>
         <div class="field"><label for="cf-msg">Project details</label><textarea id="cf-msg"></textarea></div>
-        <button class="btn btn-primary" type="submit">Send via WhatsApp <span class="arr">→</span></button>
-        <p class="cf-note" id="cf-note">Opens WhatsApp with your message ready to send.</p>
+        <button class="btn btn-primary" type="submit">Send by email <span class="arr">→</span></button>
+        <p class="cf-note" id="cf-note">Opens your email app with your message ready to send.</p>
       </form>
 
       <div class="contact-info">
@@ -964,20 +951,12 @@
           <a href="mailto:adioren1208@gmail.com">adioren1208@gmail.com</a>
         </div>
         <div class="ci-row">
-          <h4>WhatsApp</h4>
-          <a href="https://wa.me/6589695776?text=Hi%2C%20I%27d%20like%20to%20talk%20about%20a%20project%20with%20Blabla%20Media" target="_blank" rel="noopener">+65 8969 5776</a>
-        </div>
-        <div class="ci-row">
           <h4>Studio</h4>
-          <p>21 St. Thomas Walk, Grange Heights<br>Unit 22-25, Singapore 238145</p>
-        </div>
-        <div class="ci-row">
-          <h4>Elsewhere</h4>
-          <a href="#">Behance · Vimeo · LinkedIn</a>
+          <p>Singapore</p>
         </div>
         <div class="ci-row" style="border-bottom:none;">
           <h4>Availability</h4>
-          <p>Open for Q2 · Q3 2026</p>
+          <p>Open for new projects in 2027</p>
         </div>
       </div>
     </div>
@@ -1008,17 +987,13 @@
           <button class="flink" data-view="svc-print">Print &amp; Large Format</button>
         </div>
         <div class="foot-col">
-          <h4>Elsewhere</h4>
-          <a href="#">Behance</a>
-          <a href="#">Vimeo</a>
-          <a href="#">LinkedIn</a>
+          <h4>Contact</h4>
           <a href="mailto:adioren1208@gmail.com">adioren1208@gmail.com</a>
         </div>
       </div>
     </div>
     <div class="foot-address">
-      <span>21 St. Thomas Walk, Grange Heights, Unit 22-25, Singapore 238145</span>
-      <span><a href="https://wa.me/6589695776" target="_blank" rel="noopener">WhatsApp +65 8969 5776</a></span>
+      <span>Singapore</span>
     </div>
     <div class="foot-bottom">
       <span>© 2019 — 2026 Blabla Media Studio · Singapore</span>
@@ -1026,16 +1001,6 @@
     </div>
   </div>
 </footer>
-
-<!-- ——— FLOATING WHATSAPP ——— -->
-<a class="wa-float" href="https://wa.me/6589695776" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
-  <span class="wa-icon" aria-hidden="true">
-    <svg viewBox="0 0 32 32" width="24" height="24" focusable="false">
-      <path fill="currentColor" d="M16.04 4C9.96 4 5.02 8.94 5.02 15.02c0 1.94.51 3.84 1.48 5.51L4.9 26.2l5.82-1.53a11 11 0 0 0 5.32 1.36h.01c6.08 0 11.02-4.94 11.02-11.02C27.07 8.94 22.12 4 16.04 4zm0 20.18h-.01a9.13 9.13 0 0 1-4.65-1.27l-.33-.2-3.45.9.92-3.37-.22-.35a9.1 9.1 0 0 1-1.4-4.87c0-5.04 4.1-9.14 9.15-9.14 2.44 0 4.74.95 6.46 2.68a9.08 9.08 0 0 1 2.68 6.47c0 5.05-4.1 9.15-9.15 9.15zm5.02-6.85c-.27-.14-1.63-.8-1.88-.9-.25-.09-.43-.13-.62.14-.18.27-.71.9-.87 1.08-.16.18-.32.2-.59.07-.27-.14-1.16-.43-2.21-1.36-.82-.73-1.37-1.63-1.53-1.9-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.46.09-.18.05-.34-.02-.48-.07-.14-.62-1.5-.85-2.05-.22-.53-.45-.46-.62-.47l-.53-.01c-.18 0-.48.07-.73.34-.25.27-.96.94-.96 2.3 0 1.36.99 2.67 1.12 2.85.14.18 1.94 2.96 4.7 4.15.66.28 1.17.45 1.57.58.66.21 1.26.18 1.73.11.53-.08 1.63-.67 1.86-1.31.23-.64.23-1.19.16-1.31-.07-.12-.25-.18-.52-.32z"/>
-    </svg>
-  </span>
-  <span class="wa-label">Chat with us · +65 8969 5776</span>
-</a>
 
 <script>
   // ——— INTRO / SPLASH (once per browser session) ———
@@ -1191,9 +1156,9 @@
     var name=v('cf-name'),email=v('cf-email'),co=v('cf-co'),msg=v('cf-msg');
     var note=document.getElementById('cf-note');
     if(!name||!msg){ if(note){note.textContent='Please add your name and a few words about the project.';} return; }
-    var text='Hi Blabla Media, I\'d like to talk about a project.\n\nName: '+name+(email?'\nEmail: '+email:'')+(co?'\nCompany: '+co:'')+'\n\n'+msg;
-    window.open('https://wa.me/6589695776?text='+encodeURIComponent(text),'_blank','noopener');
-    if(note){note.textContent='WhatsApp opened in a new tab. If it did not, message us at +65 8969 5776.';}
+    var body='Hi Blabla Media, I\'d like to talk about a project.\n\nName: '+name+(email?'\nEmail: '+email:'')+(co?'\nCompany: '+co:'')+'\n\n'+msg;
+    window.location.href='mailto:adioren1208@gmail.com?subject='+encodeURIComponent('Project enquiry from '+name)+'&body='+encodeURIComponent(body);
+    if(note){note.textContent='Your email app should open with the message ready. If it does not, write to adioren1208@gmail.com.';}
   });
 })();
 </script>
